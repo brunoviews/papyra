@@ -1,0 +1,65 @@
+# CVForge — Plan de fases
+
+Alternativa gratuita y de código abierto a FlowCV. **Sin IA, sin job tracker.**
+100% en el navegador: tus datos nunca salen de tu dispositivo.
+
+## Principios
+
+- **Coste cero**: sin backend, sin base de datos, sin cuentas. Datos en `localStorage`.
+- **Privacidad total**: nada se sube a ningún servidor.
+- **PDF gratis e ilimitado**: generado con el motor de impresión del navegador (CSS paged media). Sin marca de agua.
+- **Portable**: export/import en JSON (esquema propio, inspirado en JSON Resume).
+- **Stack**: React + Vite + TypeScript + Zustand + React Router. Sin dependencias pesadas.
+
+## Ventajas sobre el plan gratuito de FlowCV
+
+- CVs **ilimitados** (FlowCV free: solo 1).
+- Todas las plantillas y toda la personalización, sin paywall.
+- Tus datos son tuyos: export JSON estándar, sin lock-in.
+
+---
+
+## Fases
+
+Cada fase está pensada para completarse en una sola sesión de trabajo con el modelo
+Opus 4.8 (Alto), sin quedarse a medias.
+
+### ✅ Fase 1 — Fundación y gestión multi-CV
+- Scaffold Vite + React + TS.
+- Modelo de datos completo (`types/resume.ts`).
+- Capa de persistencia en `localStorage` (`lib/storage.ts`).
+- Store con Zustand: lista de CVs + CV activo + CRUD.
+- Dashboard: crear / duplicar / renombrar / borrar CVs.
+- Routing (`/` dashboard, `/editor/:id` editor) y layout base.
+
+### Fase 2 — Editor de secciones
+- Formularios para todas las secciones:
+  datos personales, resumen, experiencia, educación, habilidades,
+  proyectos, idiomas, certificaciones, secciones personalizadas.
+- Añadir / eliminar / reordenar entradas (drag & drop).
+- Autoguardado en cada cambio.
+
+### Fase 3 — Vista previa en vivo + plantillas
+- Panel de vista previa que refleja los cambios al instante.
+- 2–3 plantillas (una clásica, una moderna, una compacta).
+- Selector de plantilla por CV.
+
+### Fase 4 — Personalización y Export/Import
+- Controles de tema: color de acento, tipografía, tamaño, espaciado, márgenes.
+- Reordenar secciones y ocultarlas.
+- Export / Import del CV en JSON.
+
+### Fase 5 — Exportar a PDF + pulido + deploy
+- Impresión a PDF con paginación correcta (CSS `@page`).
+- Responsive y modo oscuro de la interfaz (el CV siempre claro para imprimir).
+- README de uso, y deploy como web estática (Hostinger / Cloudflare Pages).
+
+---
+
+## Estado
+
+- [x] Fase 1
+- [ ] Fase 2
+- [ ] Fase 3
+- [ ] Fase 4
+- [ ] Fase 5
