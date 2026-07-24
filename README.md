@@ -1,4 +1,4 @@
-# CVForge
+# Papyra
 
 Constructor de currículums **gratuito, de código abierto y respetuoso con tu privacidad**.
 Una alternativa a FlowCV que funciona 100% en tu navegador: tus datos nunca salen de tu dispositivo.

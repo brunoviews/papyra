@@ -1,17 +1,17 @@
-import type { CVForgeData, Resume } from "../types/resume";
+import type { PapyraData, Resume } from "../types/resume";
 
-const STORAGE_KEY = "cvforge:data";
+const STORAGE_KEY = "papyra:data";
 const CURRENT_VERSION = 1;
 
-function emptyData(): CVForgeData {
+function emptyData(): PapyraData {
   return { version: CURRENT_VERSION, resumes: [] };
 }
 
-export function loadData(): CVForgeData {
+export function loadData(): PapyraData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyData();
-    const parsed = JSON.parse(raw) as CVForgeData;
+    const parsed = JSON.parse(raw) as PapyraData;
     if (!parsed || !Array.isArray(parsed.resumes)) return emptyData();
     return { version: parsed.version ?? CURRENT_VERSION, resumes: parsed.resumes };
   } catch {
@@ -20,7 +20,7 @@ export function loadData(): CVForgeData {
   }
 }
 
-export function saveData(data: CVForgeData): void {
+export function saveData(data: PapyraData): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch {

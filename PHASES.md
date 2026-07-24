@@ -1,4 +1,4 @@
-# CVForge — Plan de fases
+# Papyra — Plan de fases
 
 Alternativa gratuita y de código abierto a FlowCV. **Sin IA, sin job tracker.**
 100% en el navegador: tus datos nunca salen de tu dispositivo.

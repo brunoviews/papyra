@@ -12,7 +12,7 @@ export default function App() {
         <header className="app-header">
           <Link to="/" className="brand">
             <span className="brand-mark">◆</span>
-            CVForge
+            Papyra
             <span className="brand-tag">gratis · privado · open source</span>
           </Link>
         </header>

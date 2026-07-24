@@ -137,7 +137,7 @@ export interface Resume {
 }
 
 // Documento raíz que se guarda en localStorage.
-export interface CVForgeData {
+export interface PapyraData {
   version: number;
   resumes: Resume[];
 }
