@@ -33,6 +33,9 @@ export default function ResumePreview({ resume }: { resume: Resume }) {
 
   const pageStyle = {
     "--r-accent": resume.theme.accentColor,
+    "--r-font": resume.theme.fontFamily,
+    "--r-line-height": resume.theme.lineHeight,
+    "--r-gap": resume.theme.sectionSpacing,
     width: PAGE_WIDTH,
     transform: `scale(${scale})`,
     transformOrigin: "top left",

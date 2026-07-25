@@ -16,6 +16,7 @@ import {
 } from "../components/sections";
 import ResumePreview from "../components/preview/ResumePreview";
 import { TEMPLATES } from "../components/preview/templates";
+import DesignControls from "../components/DesignControls";
 
 export default function Editor() {
   const { id } = useParams();
@@ -110,6 +111,8 @@ export default function Editor() {
       <div className={`editor-layout show-${mobileView}`}>
         <div className="editor-form">
           <div className="editor-form-inner stagger">
+            <DesignControls resume={resume} />
+
             <CollapsibleSection title="Datos personales">
               <TextField label="Nombre completo" value={basics.fullName} onChange={(v) => setBasic({ fullName: v })} placeholder="Ana García López" />
               <TextField label="Titular profesional" value={basics.headline} onChange={(v) => setBasic({ headline: v })} placeholder="Desarrolladora Full-Stack" />

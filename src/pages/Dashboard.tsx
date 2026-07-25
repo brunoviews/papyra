@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useResumeStore } from "../store/useResumeStore";
 import { createSampleResume } from "../lib/defaults";
+import { readResumeFile } from "../lib/exportImport";
 import type { Resume } from "../types/resume";
 import Modal from "../components/Modal";
 import { IconCopy, IconEdit, IconFile, IconPlus, IconShield, IconTag, IconTrash } from "../components/icons";
@@ -27,6 +28,21 @@ export default function Dashboard() {
   const [renaming, setRenaming] = useState<Resume | null>(null);
   const [nameDraft, setNameDraft] = useState("");
   const [deleting, setDeleting] = useState<Resume | null>(null);
+  const [importError, setImportError] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    const parsed = await readResumeFile(file);
+    if (!parsed) {
+      setImportError(true);
+      return;
+    }
+    const imported = importResume(parsed);
+    navigate(`/editor/${imported.id}`);
+  };
 
   const handleCreate = () => {
     const resume = addResume();
@@ -72,6 +88,16 @@ export default function Dashboard() {
           <button className="btn" onClick={handleCreateSample}>
             <IconFile size={16} /> Empezar con un ejemplo
           </button>
+          <button className="btn" onClick={() => fileRef.current?.click()}>
+            Importar JSON
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            onChange={handleImport}
+            style={{ display: "none" }}
+          />
         </div>
       </div>
 
@@ -180,6 +206,22 @@ export default function Dashboard() {
         <p style={{ margin: 0, color: "var(--text-muted)" }}>
           ¿Seguro que quieres borrar <strong style={{ color: "var(--text)" }}>{deleting?.name}</strong>? Esta
           acción no se puede deshacer.
+        </p>
+      </Modal>
+
+      {/* Error al importar */}
+      <Modal
+        open={importError}
+        onClose={() => setImportError(false)}
+        title="No se pudo importar"
+        footer={
+          <button className="btn btn-primary" onClick={() => setImportError(false)}>
+            Entendido
+          </button>
+        }
+      >
+        <p style={{ margin: 0, color: "var(--text-muted)" }}>
+          El archivo no es un CV de Papyra válido. Asegúrate de seleccionar un JSON exportado desde esta app.
         </p>
       </Modal>
     </div>

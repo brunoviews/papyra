@@ -47,10 +47,11 @@ Opus 4.8 (Alto), sin quedarse a medias.
 - La hoja siempre en claro (lista para imprimir en la Fase 5).
 - Reordenado de entradas con **dnd-kit**; modales propios (sin `alert`/`prompt`).
 
-### Fase 4 — Personalización y Export/Import
-- Controles de tema: color de acento, tipografía, tamaño, espaciado, márgenes.
-- Reordenar secciones y ocultarlas.
-- Export / Import del CV en JSON.
+### ✅ Fase 4 — Personalización y Export/Import
+- Panel "Diseño del CV": color de acento (presets + selector), tipografía (Sans/Serif/Display),
+  densidad (Compacta/Normal/Amplia → espaciado e interlineado).
+- Reordenar secciones (drag) y ocultarlas (checkbox).
+- Export del CV a JSON e Import desde archivo (con validación tolerante).
 
 ### Fase 5 — Exportar a PDF + pulido + deploy
 - Impresión a PDF con paginación correcta (CSS `@page`).
@@ -64,5 +65,5 @@ Opus 4.8 (Alto), sin quedarse a medias.
 - [x] Fase 1
 - [x] Fase 2
 - [x] Fase 3
-- [ ] Fase 4
+- [x] Fase 4
 - [ ] Fase 5

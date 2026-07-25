@@ -17,9 +17,9 @@
 
   background: #ffffff;
   color: var(--r-ink);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--r-font, "Inter", system-ui, sans-serif);
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: var(--r-line-height, 1.5);
   box-shadow: 0 6px 28px rgba(20, 20, 30, 0.16);
   border-radius: 4px;
   overflow: hidden;
@@ -62,7 +62,7 @@
   margin-top: 10px;
 }
 .resume-page .r-section {
-  margin-top: 20px;
+  margin-top: calc(20px * var(--r-gap, 1));
 }
 .resume-page .r-section-title {
   font-size: 12px;

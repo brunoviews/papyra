@@ -209,6 +209,32 @@ export function RepeatableItem({
   );
 }
 
+// Fila ordenable compacta (para gestionar el orden de las secciones).
+export function SortableRow({ id, children }: { id: string; children: ReactNode }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.6 : 1,
+    position: "relative" as const,
+    zIndex: isDragging ? 5 : undefined,
+  };
+  return (
+    <div ref={setNodeRef} style={style} className={`sortable-row ${isDragging ? "dragging" : ""}`}>
+      <button
+        className="drag-handle"
+        type="button"
+        aria-label="Reordenar"
+        {...attributes}
+        {...listeners}
+      >
+        <IconGrip size={15} />
+      </button>
+      {children}
+    </div>
+  );
+}
+
 // Botón para añadir una entrada nueva a una sección.
 export function AddButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
