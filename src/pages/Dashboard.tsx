@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useResumeStore } from "../store/useResumeStore";
 import { createSampleResume } from "../lib/defaults";
 import type { Resume } from "../types/resume";
+import Modal from "../components/Modal";
 import { IconCopy, IconEdit, IconFile, IconPlus, IconShield, IconTag, IconTrash } from "../components/icons";
 
 function formatDate(ts: number): string {
@@ -21,6 +23,11 @@ export default function Dashboard() {
   const renameResume = useResumeStore((s) => s.renameResume);
   const importResume = useResumeStore((s) => s.importResume);
 
+  // Diálogos (sin alerts nativos).
+  const [renaming, setRenaming] = useState<Resume | null>(null);
+  const [nameDraft, setNameDraft] = useState("");
+  const [deleting, setDeleting] = useState<Resume | null>(null);
+
   const handleCreate = () => {
     const resume = addResume();
     navigate(`/editor/${resume.id}`);
@@ -31,15 +38,19 @@ export default function Dashboard() {
     navigate(`/editor/${imported.id}`);
   };
 
-  const handleRename = (r: Resume) => {
-    const name = window.prompt("Nuevo nombre del CV:", r.name);
-    if (name && name.trim()) renameResume(r.id, name.trim());
+  const openRename = (r: Resume) => {
+    setNameDraft(r.name);
+    setRenaming(r);
   };
 
-  const handleDelete = (r: Resume) => {
-    if (window.confirm(`¿Eliminar "${r.name}"? Esta acción no se puede deshacer.`)) {
-      deleteResume(r.id);
-    }
+  const confirmRename = () => {
+    if (renaming && nameDraft.trim()) renameResume(renaming.id, nameDraft.trim());
+    setRenaming(null);
+  };
+
+  const confirmDelete = () => {
+    if (deleting) deleteResume(deleting.id);
+    setDeleting(null);
   };
 
   return (
@@ -99,13 +110,13 @@ export default function Dashboard() {
                 <button className="icon-btn" title="Duplicar" onClick={() => duplicateResume(r.id)}>
                   <IconCopy size={15} />
                 </button>
-                <button className="icon-btn" title="Renombrar" onClick={() => handleRename(r)}>
+                <button className="icon-btn" title="Renombrar" onClick={() => openRename(r)}>
                   <IconTag size={15} />
                 </button>
                 <button
                   className="icon-btn danger"
                   title="Borrar"
-                  onClick={() => handleDelete(r)}
+                  onClick={() => setDeleting(r)}
                   style={{ marginLeft: "auto" }}
                 >
                   <IconTrash size={15} />
@@ -121,6 +132,56 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      {/* Renombrar */}
+      <Modal
+        open={!!renaming}
+        onClose={() => setRenaming(null)}
+        title="Renombrar currículum"
+        footer={
+          <>
+            <button className="btn btn-ghost" onClick={() => setRenaming(null)}>
+              Cancelar
+            </button>
+            <button className="btn btn-primary" onClick={confirmRename} disabled={!nameDraft.trim()}>
+              Guardar
+            </button>
+          </>
+        }
+      >
+        <div className="field" style={{ marginBottom: 0 }}>
+          <label>Nombre</label>
+          <input
+            autoFocus
+            value={nameDraft}
+            onChange={(e) => setNameDraft(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && confirmRename()}
+            placeholder="Mi CV para diseño"
+          />
+        </div>
+      </Modal>
+
+      {/* Borrar */}
+      <Modal
+        open={!!deleting}
+        onClose={() => setDeleting(null)}
+        title="Borrar currículum"
+        footer={
+          <>
+            <button className="btn btn-ghost" onClick={() => setDeleting(null)}>
+              Cancelar
+            </button>
+            <button className="btn btn-danger" onClick={confirmDelete}>
+              <IconTrash size={15} /> Borrar
+            </button>
+          </>
+        }
+      >
+        <p style={{ margin: 0, color: "var(--text-muted)" }}>
+          ¿Seguro que quieres borrar <strong style={{ color: "var(--text)" }}>{deleting?.name}</strong>? Esta
+          acción no se puede deshacer.
+        </p>
+      </Modal>
     </div>
   );
 }

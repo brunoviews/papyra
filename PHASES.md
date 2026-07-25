@@ -41,9 +41,11 @@ Opus 4.8 (Alto), sin quedarse a medias.
 
 ### ✅ Fase 3 — Vista previa en vivo + plantillas
 - Panel de vista previa que refleja los cambios al instante (editor a dos paneles).
-- Plantillas: Clásica (una columna, serif) y Moderna (dos columnas).
+- 4 plantillas: Clásica, Compacta, Moderna (dos columnas clara) y Ejecutiva (sidebar oscuro).
 - Selector de plantilla por CV. La hoja se escala para caber; alterna editar/vista en móvil.
+- Fechas en formato mes/año (input `type=month`); enlaces de perfil como chips con icono.
 - La hoja siempre en claro (lista para imprimir en la Fase 5).
+- Reordenado de entradas con **dnd-kit**; modales propios (sin `alert`/`prompt`).
 
 ### Fase 4 — Personalización y Export/Import
 - Controles de tema: color de acento, tipografía, tamaño, espaciado, márgenes.
@@ -53,7 +55,7 @@ Opus 4.8 (Alto), sin quedarse a medias.
 ### Fase 5 — Exportar a PDF + pulido + deploy
 - Impresión a PDF con paginación correcta (CSS `@page`).
 - Responsive y modo oscuro de la interfaz (el CV siempre claro para imprimir).
-- README de uso, y deploy como web estática (Hostinger / Cloudflare Pages).
+- README de uso, y deploy como web estática en **Vercel** (repo público, `vercel.json` listo).
 
 ---
 

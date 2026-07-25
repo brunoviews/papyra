@@ -1,5 +1,24 @@
-import type { Resume, ResumeContent, SectionKey } from "../../types/resume";
-import { bullets, dateRange, join, SECTION_LABELS } from "./render";
+import type { ReactNode } from "react";
+import type { Basics, Profile, Resume, ResumeContent, SectionKey } from "../../types/resume";
+import { bullets, dateRange, href, join, profileLabel, SECTION_LABELS } from "./render";
+import {
+  IconBriefcase,
+  IconCertificate,
+  IconExternal,
+  IconFile,
+  IconFolder,
+  IconGithub,
+  IconLanguage,
+  IconLink,
+  IconLinkedin,
+  IconMail,
+  IconMapPin,
+  IconPhone,
+  IconSchool,
+  IconTools,
+  IconUser,
+  IconWorld,
+} from "../icons";
 
 // ¿Tiene contenido esta sección? (para no imprimir títulos vacíos)
 function hasContent(key: SectionKey, c: ResumeContent): boolean {
@@ -28,7 +47,38 @@ function orderedSections(resume: Resume): SectionKey[] {
   );
 }
 
-// ---------- Piezas de contenido reutilizables por sección ----------
+const SECTION_ICONS: Record<SectionKey, ReactNode> = {
+  summary: <IconUser size={14} />,
+  experience: <IconBriefcase size={14} />,
+  education: <IconSchool size={14} />,
+  skills: <IconTools size={14} />,
+  projects: <IconFolder size={14} />,
+  languages: <IconLanguage size={14} />,
+  certifications: <IconCertificate size={14} />,
+};
+
+function brandIcon(network: string): ReactNode {
+  const n = network.toLowerCase();
+  if (n.includes("linkedin")) return <IconLinkedin size={13} />;
+  if (n.includes("github")) return <IconGithub size={13} />;
+  return <IconLink size={13} />;
+}
+
+// ---------- Piezas de contenido reutilizables ----------
+
+function ProfileChips({ profiles }: { profiles: Profile[] }) {
+  if (profiles.length === 0) return null;
+  return (
+    <div className="r-chips">
+      {profiles.map((p) => (
+        <a className="r-profile-chip" key={p.id} href={href(p.url)} target="_blank" rel="noreferrer">
+          {brandIcon(p.network)}
+          {profileLabel(p)}
+        </a>
+      ))}
+    </div>
+  );
+}
 
 function ExperienceBlock({ c }: { c: ResumeContent }) {
   return (
@@ -76,10 +126,16 @@ function ProjectsBlock({ c }: { c: ResumeContent }) {
       {c.projects.map((x) => (
         <div className="r-entry" key={x.id}>
           <div className="r-entry-head">
-            <span className="r-entry-title">{x.name}</span>
+            <span className="r-entry-title">
+              {x.name}
+              {x.url && (
+                <a className="r-ext" href={href(x.url)} target="_blank" rel="noreferrer" aria-label="Enlace">
+                  <IconExternal size={12} />
+                </a>
+              )}
+            </span>
             <span className="r-entry-date">{dateRange(x.startDate, x.endDate)}</span>
           </div>
-          {x.url && <div className="r-entry-sub">{x.url}</div>}
           {x.description.trim() && <div className="r-entry-text">{x.description}</div>}
         </div>
       ))}
@@ -159,14 +215,17 @@ function SectionBody({ k, c }: { k: SectionKey; c: ResumeContent }) {
   }
 }
 
-function CustomBlocks({ c }: { c: ResumeContent }) {
+function CustomBlocks({ c, pill }: { c: ResumeContent; pill?: boolean }) {
   return (
     <>
       {c.customSections
         .filter((s) => s.items.length > 0)
         .map((sec) => (
           <section className="r-section" key={sec.id}>
-            <h2 className="r-section-title">{sec.name || "Sección"}</h2>
+            <h2 className={pill ? "r-pill-title" : "r-section-title"}>
+              {pill && <IconFile size={14} />}
+              {sec.name || "Sección"}
+            </h2>
             {sec.items.map((it) => (
               <div className="r-entry" key={it.id}>
                 <div className="r-entry-head">
@@ -183,23 +242,19 @@ function CustomBlocks({ c }: { c: ResumeContent }) {
   );
 }
 
-function ContactLine({ resume }: { resume: Resume }) {
-  const b = resume.content.basics;
-  const parts = [b.email, b.phone, b.location, b.website, ...b.profiles.map((p) => p.url)];
-  return <div className="r-contact">{join(parts, "  ·  ")}</div>;
-}
-
-// ================= Plantilla Clásica =================
+// ================= Plantilla Clásica / Compacta =================
 
 export function ClassicTemplate({ resume }: { resume: Resume }) {
   const c = resume.content;
+  const b = c.basics;
   const sections = orderedSections(resume);
   return (
     <div className="r-classic">
       <header className="r-header">
-        <h1 className="r-name">{c.basics.fullName || "Tu nombre"}</h1>
-        {c.basics.headline && <div className="r-headline">{c.basics.headline}</div>}
-        <ContactLine resume={resume} />
+        <h1 className="r-name">{b.fullName || "Tu nombre"}</h1>
+        {b.headline && <div className="r-headline">{b.headline}</div>}
+        <div className="r-contact">{join([b.email, b.phone, b.location, b.website], "  ·  ")}</div>
+        <ProfileChips profiles={b.profiles} />
       </header>
       {sections.map((k) => (
         <section className="r-section" key={k}>
@@ -212,39 +267,33 @@ export function ClassicTemplate({ resume }: { resume: Resume }) {
   );
 }
 
-// ================= Plantilla Moderna (dos columnas) =================
+// ================= Plantilla Moderna (dos columnas, clara) =================
 
-const SIDEBAR_KEYS: SectionKey[] = ["skills", "languages", "certifications"];
+const MODERN_SIDE: SectionKey[] = ["skills", "languages", "certifications"];
 
 export function ModernTemplate({ resume }: { resume: Resume }) {
   const c = resume.content;
+  const b = c.basics;
   const sections = orderedSections(resume);
-  const main = sections.filter((k) => !SIDEBAR_KEYS.includes(k));
-  const side = sections.filter((k) => SIDEBAR_KEYS.includes(k));
+  const main = sections.filter((k) => !MODERN_SIDE.includes(k));
+  const side = sections.filter((k) => MODERN_SIDE.includes(k));
 
   return (
     <div className="r-modern">
       <header className="r-modern-header">
-        <h1 className="r-name">{c.basics.fullName || "Tu nombre"}</h1>
-        {c.basics.headline && <div className="r-headline">{c.basics.headline}</div>}
+        <h1 className="r-name">{b.fullName || "Tu nombre"}</h1>
+        {b.headline && <div className="r-headline">{b.headline}</div>}
       </header>
       <div className="r-modern-grid">
         <aside className="r-modern-side">
           <section className="r-section">
             <h2 className="r-section-title">Contacto</h2>
             <div className="r-contact-stack">
-              {[
-                resume.content.basics.email,
-                resume.content.basics.phone,
-                resume.content.basics.location,
-                resume.content.basics.website,
-                ...resume.content.basics.profiles.map((p) => p.url),
-              ]
-                .filter(Boolean)
-                .map((v, i) => (
-                  <div key={i}>{v}</div>
-                ))}
+              {[b.email, b.phone, b.location, b.website].filter(Boolean).map((v, i) => (
+                <div key={i}>{v}</div>
+              ))}
             </div>
+            <ProfileChips profiles={b.profiles} />
           </section>
           {side.map((k) => (
             <section className="r-section" key={k}>
@@ -267,9 +316,85 @@ export function ModernTemplate({ resume }: { resume: Resume }) {
   );
 }
 
-export type TemplateId = "classic" | "modern";
+// ================= Plantilla Ejecutiva (sidebar oscuro) =================
+
+const EXEC_SIDE: SectionKey[] = ["languages", "education", "certifications"];
+
+function ContactRows({ b }: { b: Basics }) {
+  const rows: { icon: ReactNode; text: string; url?: string }[] = [];
+  if (b.email) rows.push({ icon: <IconMail size={13} />, text: b.email, url: `mailto:${b.email}` });
+  if (b.phone) rows.push({ icon: <IconPhone size={13} />, text: b.phone });
+  if (b.location) rows.push({ icon: <IconMapPin size={13} />, text: b.location });
+  if (b.website) rows.push({ icon: <IconWorld size={13} />, text: b.website, url: href(b.website) });
+  for (const p of b.profiles) rows.push({ icon: brandIcon(p.network), text: profileLabel(p), url: href(p.url) });
+
+  return (
+    <div className="r-exec-contact">
+      {rows.map((r, i) =>
+        r.url ? (
+          <a className="r-exec-contact-row" key={i} href={r.url} target="_blank" rel="noreferrer">
+            <span className="r-exec-ci">{r.icon}</span>
+            {r.text}
+          </a>
+        ) : (
+          <div className="r-exec-contact-row" key={i}>
+            <span className="r-exec-ci">{r.icon}</span>
+            {r.text}
+          </div>
+        ),
+      )}
+    </div>
+  );
+}
+
+function PillSection({ k, c }: { k: SectionKey; c: ResumeContent }) {
+  return (
+    <section className="r-section">
+      <h2 className="r-pill-title">
+        {SECTION_ICONS[k]}
+        {SECTION_LABELS[k]}
+      </h2>
+      <SectionBody k={k} c={c} />
+    </section>
+  );
+}
+
+export function ExecutiveTemplate({ resume }: { resume: Resume }) {
+  const c = resume.content;
+  const b = c.basics;
+  const sections = orderedSections(resume);
+  const main = sections.filter((k) => !EXEC_SIDE.includes(k));
+  const side = sections.filter((k) => EXEC_SIDE.includes(k));
+
+  return (
+    <div className="r-exec">
+      <aside className="r-exec-side">
+        <div className="r-exec-namebox">
+          <h1 className="r-name">{b.fullName || "Tu nombre"}</h1>
+          {b.headline && <div className="r-headline">{b.headline}</div>}
+        </div>
+        <ContactRows b={b} />
+        {side.map((k) => (
+          <PillSection k={k} c={c} key={k} />
+        ))}
+      </aside>
+      <main className="r-exec-main">
+        {main.map((k) => (
+          <PillSection k={k} c={c} key={k} />
+        ))}
+        <CustomBlocks c={c} pill />
+      </main>
+    </div>
+  );
+}
+
+// ================= Registro de plantillas =================
+
+export type TemplateId = "classic" | "compact" | "modern" | "executive";
 
 export const TEMPLATES: { id: TemplateId; name: string }[] = [
   { id: "classic", name: "Clásica" },
+  { id: "compact", name: "Compacta" },
   { id: "modern", name: "Moderna" },
+  { id: "executive", name: "Ejecutiva" },
 ];

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Resume } from "../../types/resume";
-import { ClassicTemplate, ModernTemplate } from "./templates";
+import { ClassicTemplate, ExecutiveTemplate, ModernTemplate } from "./templates";
 import "./preview.css";
 
 // Ancho de la "hoja" en px (proporción A4). Se escala para caber en el panel.
@@ -43,6 +43,8 @@ export default function ResumePreview({ resume }: { resume: Resume }) {
       <div className="resume-page" ref={pageRef} style={pageStyle} data-template={resume.theme.template}>
         {resume.theme.template === "modern" ? (
           <ModernTemplate resume={resume} />
+        ) : resume.theme.template === "executive" ? (
+          <ExecutiveTemplate resume={resume} />
         ) : (
           <ClassicTemplate resume={resume} />
         )}

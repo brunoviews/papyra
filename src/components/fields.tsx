@@ -1,4 +1,21 @@
 import { useState, type ReactNode } from "react";
+import {
+  DndContext,
+  DragOverlay,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { IconArrowDown, IconArrowUp, IconChevronRight, IconGrip, IconPlus, IconTrash } from "./icons";
 
 // --- Campos de formulario reutilizables ---
@@ -90,81 +107,87 @@ export function CollapsibleSection({
   );
 }
 
-// --- Hook de reordenación por arrastre (drag & drop nativo, sin dependencias) ---
+// --- Lista ordenable con dnd-kit ---
 
-export function useReorder(onMove: (from: number, to: number) => void) {
-  const [dragIndex, setDragIndex] = useState<number | null>(null);
-  const [overIndex, setOverIndex] = useState<number | null>(null);
+export function SortableList({
+  ids,
+  onReorder,
+  children,
+}: {
+  ids: string[];
+  onReorder: (from: number, to: number) => void;
+  children: ReactNode;
+}) {
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
 
-  const handleProps = (index: number) => ({
-    draggable: true,
-    onDragStart: (e: React.DragEvent) => {
-      setDragIndex(index);
-      e.dataTransfer.effectAllowed = "move";
-    },
-    onDragEnd: () => {
-      setDragIndex(null);
-      setOverIndex(null);
-    },
-  });
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    const from = ids.indexOf(String(active.id));
+    const to = ids.indexOf(String(over.id));
+    if (from !== -1 && to !== -1) onReorder(from, to);
+  };
 
-  const zoneProps = (index: number) => ({
-    onDragOver: (e: React.DragEvent) => {
-      e.preventDefault();
-      if (dragIndex !== null) setOverIndex(index);
-    },
-    onDrop: () => {
-      if (dragIndex !== null && dragIndex !== index) onMove(dragIndex, index);
-      setDragIndex(null);
-      setOverIndex(null);
-    },
-  });
-
-  return { handleProps, zoneProps, dragIndex, overIndex };
+  return (
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+      <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+        {children}
+      </SortableContext>
+      <DragOverlay />
+    </DndContext>
+  );
 }
 
-// --- Entrada repetible (una tarjeta con controles de mover/borrar) ---
+// --- Entrada repetible (una tarjeta ordenable con controles) ---
 
 interface RepeatableItemProps {
+  id: string;
   title: string;
   index: number;
   count: number;
   onMoveUp: () => void;
   onMoveDown: () => void;
   onRemove: () => void;
-  handleProps: React.HTMLAttributes<HTMLElement> & { draggable: boolean };
-  zoneProps: React.HTMLAttributes<HTMLElement>;
-  isOver?: boolean;
   children: ReactNode;
 }
 
 export function RepeatableItem({
+  id,
   title,
   index,
   count,
   onMoveUp,
   onMoveDown,
   onRemove,
-  handleProps,
-  zoneProps,
-  isOver,
   children,
 }: RepeatableItemProps) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.55 : 1,
+    zIndex: isDragging ? 5 : undefined,
+    position: "relative" as const,
+  };
+
   return (
-    <div className={`rep-item ${isOver ? "drag-over" : ""}`} {...zoneProps}>
+    <div ref={setNodeRef} style={style} className={`rep-item ${isDragging ? "dragging" : ""}`}>
       <div className="rep-item-head">
-        <span className="drag-handle" title="Arrastra para reordenar" {...handleProps}>
+        <button
+          className="drag-handle"
+          title="Arrastra para reordenar"
+          aria-label="Reordenar"
+          type="button"
+          {...attributes}
+          {...listeners}
+        >
           <IconGrip size={16} />
-        </span>
+        </button>
         <span className="rep-item-title">{title || "Sin título"}</span>
         <div className="rep-item-controls">
-          <button
-            className="icon-btn"
-            onClick={onMoveUp}
-            disabled={index === 0}
-            title="Subir"
-            type="button"
-          >
+          <button className="icon-btn" onClick={onMoveUp} disabled={index === 0} title="Subir" type="button">
             <IconArrowUp size={15} />
           </button>
           <button

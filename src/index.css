@@ -700,9 +700,9 @@ h4 {
   overflow: hidden;
   transition: border-color 0.14s, box-shadow 0.14s;
 }
-.rep-item.drag-over {
+.rep-item.dragging {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-lg);
 }
 .rep-item-head {
   display: flex;
@@ -733,8 +733,11 @@ h4 {
   place-items: center;
   cursor: grab;
   color: var(--text-faint);
+  background: none;
+  border: none;
   border-radius: 5px;
   padding: 3px;
+  touch-action: none;
   transition: color 0.14s, background 0.14s;
 }
 .drag-handle:hover {
@@ -909,6 +912,89 @@ h4 {
 .stagger > *:nth-child(7) { animation-delay: 0.34s; }
 .stagger > *:nth-child(8) { animation-delay: 0.39s; }
 .stagger > *:nth-child(n + 9) { animation-delay: 0.44s; }
+
+/* ============================================================
+   Modales
+   ============================================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 15, 20, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fade-in 0.16s ease;
+}
+.modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  animation: modal-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.modal-body {
+  padding: 20px;
+}
+.modal-body input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 14px;
+  width: 100%;
+}
+.modal-body input:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

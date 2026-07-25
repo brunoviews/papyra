@@ -21,10 +21,11 @@
   font-size: 13.5px;
   line-height: 1.5;
   box-shadow: 0 6px 28px rgba(20, 20, 30, 0.16);
-  border-radius: 3px;
+  border-radius: 4px;
+  overflow: hidden;
 }
 
-/* Tipos y piezas comunes */
+/* ---- Tipos y piezas comunes ---- */
 .resume-page .r-name {
   font-size: 30px;
   font-weight: 600;
@@ -103,8 +104,14 @@
   color: #33383f;
   white-space: pre-wrap;
 }
+.resume-page .r-ext {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 5px;
+  color: var(--r-accent);
+}
 
-/* Habilidades como chips */
+/* Chips de habilidades */
 .resume-page .r-skillgroup {
   margin-bottom: 9px;
 }
@@ -133,6 +140,27 @@
   font-weight: 400;
 }
 
+/* Chips de perfil / redes (con icono y etiqueta, nunca la URL cruda) */
+.resume-page .r-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.resume-page .r-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--r-accent) 11%, #ffffff);
+  color: color-mix(in srgb, var(--r-accent) 80%, #000000);
+  border: 1px solid color-mix(in srgb, var(--r-accent) 22%, #ffffff);
+}
+
 .resume-page .r-inline-list {
   display: flex;
   flex-direction: column;
@@ -148,7 +176,7 @@
   font-size: 12px;
 }
 
-/* ---------------- Plantilla Clásica ---------------- */
+/* ---------------- Clásica ---------------- */
 
 .resume-page[data-template="classic"] {
   padding: 50px 56px 56px;
@@ -161,16 +189,51 @@
 .resume-page[data-template="classic"] .r-name {
   font-family: "Fraunces", Georgia, serif;
 }
+.resume-page[data-template="classic"] .r-header .r-chips {
+  justify-content: center;
+}
 .resume-page[data-template="classic"] .r-section-title {
   border-bottom: 1px solid var(--r-line);
   padding-bottom: 5px;
 }
 
-/* ---------------- Plantilla Moderna (dos columnas) ---------------- */
+/* ---------------- Compacta (densa, alineada a la izquierda) ---------------- */
+
+.resume-page[data-template="compact"] {
+  padding: 40px 46px 46px;
+  font-size: 12.5px;
+}
+.resume-page[data-template="compact"] .r-header {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--r-accent);
+}
+.resume-page[data-template="compact"] .r-name {
+  font-size: 25px;
+}
+.resume-page[data-template="compact"] .r-headline {
+  font-size: 14px;
+}
+.resume-page[data-template="compact"] .r-section {
+  margin-top: 15px;
+}
+.resume-page[data-template="compact"] .r-section-title {
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+.resume-page[data-template="compact"] .r-entry {
+  margin-bottom: 10px;
+}
+.resume-page[data-template="compact"] .r-entry-title {
+  font-size: 13px;
+}
+.resume-page[data-template="compact"] .r-bullets {
+  margin-top: 4px;
+}
+
+/* ---------------- Moderna (dos columnas, clara) ---------------- */
 
 .resume-page[data-template="modern"] {
   padding: 0;
-  overflow: hidden;
 }
 .resume-page[data-template="modern"] .r-modern-header {
   padding: 40px 44px 22px;
@@ -182,6 +245,7 @@
 .resume-page[data-template="modern"] .r-modern-grid {
   display: grid;
   grid-template-columns: 33% 1fr;
+  align-items: stretch;
 }
 .resume-page[data-template="modern"] .r-modern-side {
   background: color-mix(in srgb, var(--r-accent) 6%, #ffffff);
@@ -204,12 +268,133 @@
   font-size: 12px;
   word-break: break-word;
 }
-.resume-page[data-template="modern"] .r-entry-head {
+.resume-page[data-template="modern"] .r-modern-main .r-entry-head {
   flex-direction: column;
   gap: 0;
 }
 .resume-page[data-template="modern"] .r-modern-main .r-entry-date {
   margin-top: 1px;
+}
+
+/* ---------------- Ejecutiva (sidebar oscuro) ---------------- */
+
+.resume-page[data-template="executive"] {
+  --r-dark: color-mix(in srgb, var(--r-accent) 26%, #111820);
+  padding: 0;
+}
+.resume-page[data-template="executive"] .r-exec {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: stretch;
+}
+
+/* --- Barra lateral oscura --- */
+.resume-page[data-template="executive"] .r-exec-side {
+  background: var(--r-dark);
+  color: #eef2f6;
+  padding: 34px 26px 40px;
+}
+.resume-page[data-template="executive"] .r-exec-namebox {
+  margin-bottom: 20px;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-name {
+  font-family: "Fraunces", Georgia, serif;
+  color: color-mix(in srgb, var(--r-accent) 60%, #ffffff);
+  font-size: 27px;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-headline {
+  color: #d3dae2;
+  font-size: 14px;
+}
+.resume-page[data-template="executive"] .r-exec-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.resume-page[data-template="executive"] .r-exec-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d3dae2;
+  font-size: 12px;
+  text-decoration: none;
+  word-break: break-word;
+}
+.resume-page[data-template="executive"] .r-exec-ci {
+  display: inline-flex;
+  color: color-mix(in srgb, var(--r-accent) 55%, #ffffff);
+  flex-shrink: 0;
+}
+
+/* Títulos tipo píldora */
+.resume-page[data-template="executive"] .r-pill-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin: 0 0 12px;
+}
+.resume-page[data-template="executive"] .r-pill-title svg {
+  color: var(--r-accent);
+}
+.resume-page[data-template="executive"] .r-exec-side .r-pill-title {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-pill-title svg {
+  color: color-mix(in srgb, var(--r-accent) 55%, #ffffff);
+}
+
+/* Contenido dentro de la barra lateral (texto claro) */
+.resume-page[data-template="executive"] .r-exec-side .r-entry-title {
+  color: #ffffff;
+  font-size: 13px;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-entry-sub {
+  color: #b9c2cc;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-entry-date {
+  color: #97a2ad;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-inline-item {
+  color: #eef2f6;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-inline-meta {
+  color: #97a2ad;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-entry-text {
+  color: #c6ced7;
+}
+.resume-page[data-template="executive"] .r-exec-side .r-entry-head {
+  flex-direction: column;
+  gap: 0;
+}
+
+/* --- Columna principal (blanca) --- */
+.resume-page[data-template="executive"] .r-exec-main {
+  padding: 34px 32px 40px;
+  min-width: 0;
+}
+.resume-page[data-template="executive"] .r-exec-main .r-pill-title {
+  background: #eef1f4;
+  color: #29303a;
+}
+.resume-page[data-template="executive"] .r-exec-main .r-entry-head {
+  flex-direction: column;
+  gap: 0;
+}
+.resume-page[data-template="executive"] .r-exec-main .r-entry-date {
+  margin-top: 1px;
+}
+.resume-page[data-template="executive"] .r-section:first-child {
+  margin-top: 0;
 }
 
 /* Impresión: se afina en la Fase 5, pero dejamos la base lista. */
