@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useResumeStore } from "../store/useResumeStore";
 import type { Basics, ResumeContent } from "../types/resume";
 import { CollapsibleSection, TextArea, TextField, FieldRow } from "../components/fields";
+import { IconArrowLeft, IconCheck } from "../components/icons";
 import {
   CertificationsEditor,
   CustomSectionsEditor,
@@ -54,7 +55,7 @@ export default function Editor() {
     <>
       <div className="editor-topbar">
         <button className="btn btn-sm btn-ghost" onClick={() => navigate("/")}>
-          ← Mis CVs
+          <IconArrowLeft size={15} /> Mis CVs
         </button>
         <input
           className="editor-name-input"
@@ -62,11 +63,13 @@ export default function Editor() {
           onChange={(e) => renameResume(resume.id, e.target.value)}
           aria-label="Nombre del CV"
         />
-        <span className="save-indicator">✓ Guardado</span>
+        <span className="save-indicator">
+          <IconCheck size={14} /> Guardado
+        </span>
         <div className="editor-spacer" />
       </div>
 
-      <div className="container editor-container">
+      <div className="container editor-container stagger">
         {/* Datos personales */}
         <CollapsibleSection title="Datos personales">
           <TextField label="Nombre completo" value={basics.fullName} onChange={(v) => setBasic({ fullName: v })} placeholder="Ana García López" />

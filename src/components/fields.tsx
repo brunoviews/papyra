@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { IconArrowDown, IconArrowUp, IconChevronRight, IconGrip, IconPlus, IconTrash } from "./icons";
 
 // --- Campos de formulario reutilizables ---
 
@@ -80,7 +81,7 @@ export function CollapsibleSection({
   return (
     <section className="card-section">
       <button className="section-header" onClick={() => setOpen((o) => !o)} type="button">
-        <span className={`chevron ${open ? "open" : ""}`}>›</span>
+        <IconChevronRight size={18} className={`chevron ${open ? "open" : ""}`} />
         <h3>{title}</h3>
         {count !== undefined && count > 0 && <span className="section-count">{count}</span>}
       </button>
@@ -153,7 +154,7 @@ export function RepeatableItem({
     <div className={`rep-item ${isOver ? "drag-over" : ""}`} {...zoneProps}>
       <div className="rep-item-head">
         <span className="drag-handle" title="Arrastra para reordenar" {...handleProps}>
-          ⠿
+          <IconGrip size={16} />
         </span>
         <span className="rep-item-title">{title || "Sin título"}</span>
         <div className="rep-item-controls">
@@ -164,7 +165,7 @@ export function RepeatableItem({
             title="Subir"
             type="button"
           >
-            ↑
+            <IconArrowUp size={15} />
           </button>
           <button
             className="icon-btn"
@@ -173,10 +174,10 @@ export function RepeatableItem({
             title="Bajar"
             type="button"
           >
-            ↓
+            <IconArrowDown size={15} />
           </button>
           <button className="icon-btn danger" onClick={onRemove} title="Eliminar" type="button">
-            ✕
+            <IconTrash size={15} />
           </button>
         </div>
       </div>
@@ -189,7 +190,7 @@ export function RepeatableItem({
 export function AddButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button className="add-entry-btn" onClick={onClick} type="button">
-      + {label}
+      <IconPlus size={15} /> {label}
     </button>
   );
 }

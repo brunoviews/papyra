@@ -9,6 +9,7 @@ import {
   TextField,
   useReorder,
 } from "./fields";
+import { IconTrash } from "./icons";
 import type {
   CertificationItem,
   CustomSection,
@@ -215,7 +216,7 @@ export function SkillsEditor({
                   placeholder="Nivel (opcional)"
                 />
                 <button className="icon-btn danger" type="button" title="Eliminar" onClick={() => updateSkillItems(i, removeAt(g.items, si))}>
-                  ✕
+                  <IconTrash size={15} />
                 </button>
               </div>
             ))}
@@ -287,7 +288,7 @@ export function LanguagesEditor({
             <input className="nested-input" value={x.name} onChange={(e) => list.update(i, { name: e.target.value })} placeholder="Idioma (p. ej. Inglés)" />
             <input className="nested-input level" value={x.fluency} onChange={(e) => list.update(i, { fluency: e.target.value })} placeholder="Nivel (p. ej. C1)" />
             <button className="icon-btn danger" type="button" title="Eliminar" onClick={() => list.remove(i)}>
-              ✕
+              <IconTrash size={15} />
             </button>
           </div>
         ))}
