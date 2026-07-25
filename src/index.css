@@ -312,6 +312,13 @@ h4 {
 .header-link:hover {
   color: var(--text);
 }
+.star-btn svg {
+  color: var(--amber);
+  transition: transform 0.14s;
+}
+.star-btn:hover svg {
+  transform: scale(1.15) rotate(8deg);
+}
 
 /* ============================================================
    Toggle de tema (estilo deslizante sol/luna)
