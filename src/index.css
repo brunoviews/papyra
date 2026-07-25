@@ -319,6 +319,16 @@ h4 {
 .star-btn:hover svg {
   transform: scale(1.15) rotate(8deg);
 }
+.star-count {
+  margin-left: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 
 /* ============================================================
    Toggle de tema (estilo deslizante sol/luna)
