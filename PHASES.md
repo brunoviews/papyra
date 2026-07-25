@@ -39,10 +39,11 @@ Opus 4.8 (Alto), sin quedarse a medias.
 - Añadir / eliminar / reordenar entradas (drag & drop nativo + botones ↑ ↓).
 - Secciones plegables. Autoguardado en cada cambio.
 
-### Fase 3 — Vista previa en vivo + plantillas
-- Panel de vista previa que refleja los cambios al instante.
-- 2–3 plantillas (una clásica, una moderna, una compacta).
-- Selector de plantilla por CV.
+### ✅ Fase 3 — Vista previa en vivo + plantillas
+- Panel de vista previa que refleja los cambios al instante (editor a dos paneles).
+- Plantillas: Clásica (una columna, serif) y Moderna (dos columnas).
+- Selector de plantilla por CV. La hoja se escala para caber; alterna editar/vista en móvil.
+- La hoja siempre en claro (lista para imprimir en la Fase 5).
 
 ### Fase 4 — Personalización y Export/Import
 - Controles de tema: color de acento, tipografía, tamaño, espaciado, márgenes.
@@ -60,6 +61,6 @@ Opus 4.8 (Alto), sin quedarse a medias.
 
 - [x] Fase 1
 - [x] Fase 2
-- [ ] Fase 3
+- [x] Fase 3
 - [ ] Fase 4
 - [ ] Fase 5

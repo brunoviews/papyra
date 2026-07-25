@@ -1,0 +1,226 @@
+/* ============================================================
+   Vista previa del CV — la "hoja".
+   Siempre en claro (pensada para imprimir), ajena al tema de la app.
+   El acento llega por --r-accent (estilo inline del tema del CV).
+   ============================================================ */
+
+.resume-scale-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.resume-page {
+  --r-ink: #20242b;
+  --r-muted: #5b626c;
+  --r-faint: #878d96;
+  --r-line: #e4e6ea;
+
+  background: #ffffff;
+  color: var(--r-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-shadow: 0 6px 28px rgba(20, 20, 30, 0.16);
+  border-radius: 3px;
+}
+
+/* Tipos y piezas comunes */
+.resume-page .r-name {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #14181e;
+  line-height: 1.1;
+}
+.resume-page .r-headline {
+  color: var(--r-accent);
+  font-weight: 500;
+  font-size: 15px;
+  margin-top: 3px;
+}
+.resume-page .r-contact {
+  color: var(--r-muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+.resume-page .r-section {
+  margin-top: 20px;
+}
+.resume-page .r-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--r-accent);
+  margin: 0 0 10px;
+}
+.resume-page .r-entry {
+  margin-bottom: 13px;
+}
+.resume-page .r-entry.tight {
+  margin-bottom: 8px;
+}
+.resume-page .r-entry:last-child {
+  margin-bottom: 0;
+}
+.resume-page .r-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.resume-page .r-entry-title {
+  font-weight: 600;
+  color: #1a1e24;
+  font-size: 14px;
+}
+.resume-page .r-entry-date {
+  color: var(--r-faint);
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.resume-page .r-entry-sub {
+  color: var(--r-muted);
+  font-size: 12.5px;
+  margin-top: 1px;
+}
+.resume-page .r-entry-text {
+  margin-top: 5px;
+  color: #33383f;
+  white-space: pre-wrap;
+}
+.resume-page .r-bullets {
+  margin: 6px 0 0;
+  padding-left: 17px;
+}
+.resume-page .r-bullets li {
+  margin-bottom: 3px;
+  color: #33383f;
+}
+.resume-page .r-summary {
+  margin: 0;
+  color: #33383f;
+  white-space: pre-wrap;
+}
+
+/* Habilidades como chips */
+.resume-page .r-skillgroup {
+  margin-bottom: 9px;
+}
+.resume-page .r-skillgroup-name {
+  font-weight: 600;
+  font-size: 12.5px;
+  margin-bottom: 5px;
+  color: #2a2f36;
+}
+.resume-page .r-skilllist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.resume-page .r-chip {
+  background: color-mix(in srgb, var(--r-accent) 12%, #ffffff);
+  color: color-mix(in srgb, var(--r-accent) 78%, #000000);
+  border: 1px solid color-mix(in srgb, var(--r-accent) 22%, #ffffff);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.resume-page .r-chip-level {
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+.resume-page .r-inline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.resume-page .r-inline-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.resume-page .r-inline-meta {
+  color: var(--r-faint);
+  font-size: 12px;
+}
+
+/* ---------------- Plantilla Clásica ---------------- */
+
+.resume-page[data-template="classic"] {
+  padding: 50px 56px 56px;
+}
+.resume-page[data-template="classic"] .r-header {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--r-accent);
+}
+.resume-page[data-template="classic"] .r-name {
+  font-family: "Fraunces", Georgia, serif;
+}
+.resume-page[data-template="classic"] .r-section-title {
+  border-bottom: 1px solid var(--r-line);
+  padding-bottom: 5px;
+}
+
+/* ---------------- Plantilla Moderna (dos columnas) ---------------- */
+
+.resume-page[data-template="modern"] {
+  padding: 0;
+  overflow: hidden;
+}
+.resume-page[data-template="modern"] .r-modern-header {
+  padding: 40px 44px 22px;
+  border-bottom: 3px solid var(--r-accent);
+}
+.resume-page[data-template="modern"] .r-name {
+  font-size: 32px;
+}
+.resume-page[data-template="modern"] .r-modern-grid {
+  display: grid;
+  grid-template-columns: 33% 1fr;
+}
+.resume-page[data-template="modern"] .r-modern-side {
+  background: color-mix(in srgb, var(--r-accent) 6%, #ffffff);
+  padding: 26px 26px 40px;
+  border-right: 1px solid var(--r-line);
+}
+.resume-page[data-template="modern"] .r-modern-main {
+  padding: 26px 30px 40px;
+  min-width: 0;
+}
+.resume-page[data-template="modern"] .r-modern-side .r-section:first-child,
+.resume-page[data-template="modern"] .r-modern-main .r-section:first-child {
+  margin-top: 0;
+}
+.resume-page[data-template="modern"] .r-contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--r-muted);
+  font-size: 12px;
+  word-break: break-word;
+}
+.resume-page[data-template="modern"] .r-entry-head {
+  flex-direction: column;
+  gap: 0;
+}
+.resume-page[data-template="modern"] .r-modern-main .r-entry-date {
+  margin-top: 1px;
+}
+
+/* Impresión: se afina en la Fase 5, pero dejamos la base lista. */
+@media print {
+  .resume-scale-wrap {
+    overflow: visible;
+  }
+  .resume-page {
+    box-shadow: none;
+    border-radius: 0;
+    transform: none !important;
+    width: 100% !important;
+  }
+}
