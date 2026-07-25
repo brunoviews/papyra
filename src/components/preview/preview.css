@@ -23,6 +23,23 @@
   box-shadow: 0 6px 28px rgba(20, 20, 30, 0.16);
   border-radius: 4px;
   overflow: hidden;
+  /* Altura mínima de una página A4 (a 820px de ancho) para que la hoja
+     siempre se vea como una página completa aunque el contenido sea corto. */
+  min-height: 1160px;
+  display: flex;
+  flex-direction: column;
+}
+/* El componente raíz de cada plantilla rellena la altura de la página,
+   de modo que las barras laterales de color llegan hasta el borde inferior. */
+.resume-page > * {
+  flex: 1 1 auto;
+}
+.resume-page[data-template="modern"] .r-modern {
+  display: flex;
+  flex-direction: column;
+}
+.resume-page[data-template="modern"] .r-modern-grid {
+  flex: 1 1 auto;
 }
 
 /* ---- Tipos y piezas comunes ---- */
