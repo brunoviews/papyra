@@ -32,12 +32,12 @@ Opus 4.8 (Alto), sin quedarse a medias.
 - Dashboard: crear / duplicar / renombrar / borrar CVs.
 - Routing (`/` dashboard, `/editor/:id` editor) y layout base.
 
-### Fase 2 — Editor de secciones
+### ✅ Fase 2 — Editor de secciones
 - Formularios para todas las secciones:
   datos personales, resumen, experiencia, educación, habilidades,
   proyectos, idiomas, certificaciones, secciones personalizadas.
-- Añadir / eliminar / reordenar entradas (drag & drop).
-- Autoguardado en cada cambio.
+- Añadir / eliminar / reordenar entradas (drag & drop nativo + botones ↑ ↓).
+- Secciones plegables. Autoguardado en cada cambio.
 
 ### Fase 3 — Vista previa en vivo + plantillas
 - Panel de vista previa que refleja los cambios al instante.
@@ -59,7 +59,7 @@ Opus 4.8 (Alto), sin quedarse a medias.
 ## Estado
 
 - [x] Fase 1
-- [ ] Fase 2
+- [x] Fase 2
 - [ ] Fase 3
 - [ ] Fase 4
 - [ ] Fase 5

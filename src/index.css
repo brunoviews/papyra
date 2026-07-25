@@ -339,8 +339,216 @@ h4 {
   color: var(--text);
 }
 
+.field-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.save-indicator {
+  font-size: 12px;
+  color: #4ade80;
+  font-weight: 500;
+}
+
+.editor-container {
+  max-width: 780px;
+}
+
+/* --- Sección plegable --- */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0 0 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+}
+.section-header h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.chevron {
+  display: inline-block;
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: transform 0.15s;
+  transform: rotate(90deg);
+}
+.chevron.open {
+  transform: rotate(90deg);
+}
+.section-header .chevron {
+  transform: rotate(0deg);
+}
+.section-header .chevron.open {
+  transform: rotate(90deg);
+}
+.section-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  border-radius: 999px;
+  padding: 2px 9px;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* --- Entrada repetible --- */
+.rep-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: border-color 0.12s;
+}
+.rep-item.drag-over {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.rep-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+.rep-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.rep-item-body {
+  padding: 16px;
+}
+.drag-handle {
+  cursor: grab;
+  color: var(--text-faint);
+  font-size: 15px;
+  user-select: none;
+  padding: 2px 4px;
+  line-height: 1;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+.rep-item-controls {
+  display: flex;
+  gap: 4px;
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 13px;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.icon-btn.danger:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* --- Botón añadir --- */
+.add-entry-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.12s, border-color 0.12s;
+}
+.add-entry-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* --- Checkbox --- */
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+.checkbox-field input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+/* --- Listas anidadas (habilidades, idiomas) --- */
+.nested-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nested-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.nested-input {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 8px 11px;
+  font-size: 14px;
+  min-width: 0;
+}
+.nested-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.nested-input.level {
+  flex: 0 0 150px;
+}
+.nested-entry {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--bg-card);
+}
+
 @media (max-width: 560px) {
   .field-row {
     grid-template-columns: 1fr;
+  }
+  .nested-input.level {
+    flex: 0 0 110px;
   }
 }

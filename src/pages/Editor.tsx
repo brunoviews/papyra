@@ -1,6 +1,17 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useResumeStore } from "../store/useResumeStore";
-import type { Basics } from "../types/resume";
+import type { Basics, ResumeContent } from "../types/resume";
+import { CollapsibleSection, TextArea, TextField, FieldRow } from "../components/fields";
+import {
+  CertificationsEditor,
+  CustomSectionsEditor,
+  EducationEditor,
+  ExperienceEditor,
+  LanguagesEditor,
+  ProfilesEditor,
+  ProjectsEditor,
+  SkillsEditor,
+} from "../components/sections";
 
 export default function Editor() {
   const { id } = useParams();
@@ -25,11 +36,19 @@ export default function Editor() {
     );
   }
 
-  const basics = resume.content.basics;
+  const c = resume.content;
+  const basics = c.basics;
 
   const setBasic = (patch: Partial<Basics>) => {
-    updateContent(resume.id, (c) => ({ ...c, basics: { ...c.basics, ...patch } }));
+    updateContent(resume.id, (content) => ({ ...content, basics: { ...content.basics, ...patch } }));
   };
+
+  // Setter genérico para cualquier lista de secciones del contenido.
+  const setSection = <K extends keyof ResumeContent>(key: K, value: ResumeContent[K]) => {
+    updateContent(resume.id, (content) => ({ ...content, [key]: value }));
+  };
+
+  const countCustom = c.customSections.reduce((n, s) => n + s.items.length, 0);
 
   return (
     <>
@@ -43,87 +62,67 @@ export default function Editor() {
           onChange={(e) => renameResume(resume.id, e.target.value)}
           aria-label="Nombre del CV"
         />
-        <span style={{ fontSize: 12, color: "var(--text-faint)" }}>
-          Guardado automáticamente
-        </span>
+        <span className="save-indicator">✓ Guardado</span>
         <div className="editor-spacer" />
       </div>
 
-      <div className="container">
-        <div className="card-section">
-          <h3>Datos personales</h3>
-          <div className="field">
-            <label>Nombre completo</label>
-            <input
-              value={basics.fullName}
-              onChange={(e) => setBasic({ fullName: e.target.value })}
-              placeholder="Ana García López"
-            />
-          </div>
-          <div className="field">
-            <label>Titular profesional</label>
-            <input
-              value={basics.headline}
-              onChange={(e) => setBasic({ headline: e.target.value })}
-              placeholder="Desarrolladora Full-Stack"
-            />
-          </div>
-          <div className="field-row">
-            <div className="field">
-              <label>Email</label>
-              <input
-                value={basics.email}
-                onChange={(e) => setBasic({ email: e.target.value })}
-                placeholder="ana@email.com"
-              />
-            </div>
-            <div className="field">
-              <label>Teléfono</label>
-              <input
-                value={basics.phone}
-                onChange={(e) => setBasic({ phone: e.target.value })}
-                placeholder="+34 600 123 456"
-              />
-            </div>
-          </div>
-          <div className="field-row">
-            <div className="field">
-              <label>Ubicación</label>
-              <input
-                value={basics.location}
-                onChange={(e) => setBasic({ location: e.target.value })}
-                placeholder="Madrid, España"
-              />
-            </div>
-            <div className="field">
-              <label>Sitio web</label>
-              <input
-                value={basics.website}
-                onChange={(e) => setBasic({ website: e.target.value })}
-                placeholder="anagarcia.dev"
-              />
-            </div>
-          </div>
-        </div>
+      <div className="container editor-container">
+        {/* Datos personales */}
+        <CollapsibleSection title="Datos personales">
+          <TextField label="Nombre completo" value={basics.fullName} onChange={(v) => setBasic({ fullName: v })} placeholder="Ana García López" />
+          <TextField label="Titular profesional" value={basics.headline} onChange={(v) => setBasic({ headline: v })} placeholder="Desarrolladora Full-Stack" />
+          <FieldRow>
+            <TextField label="Email" value={basics.email} onChange={(v) => setBasic({ email: v })} placeholder="ana@email.com" />
+            <TextField label="Teléfono" value={basics.phone} onChange={(v) => setBasic({ phone: v })} placeholder="+34 600 123 456" />
+          </FieldRow>
+          <FieldRow>
+            <TextField label="Ubicación" value={basics.location} onChange={(v) => setBasic({ location: v })} placeholder="Madrid, España" />
+            <TextField label="Sitio web" value={basics.website} onChange={(v) => setBasic({ website: v })} placeholder="anagarcia.dev" />
+          </FieldRow>
+        </CollapsibleSection>
 
-        <div className="card-section">
-          <h3>Resumen profesional</h3>
-          <div className="field">
-            <label>Perfil</label>
-            <textarea
-              value={basics.summary}
-              onChange={(e) => setBasic({ summary: e.target.value })}
-              placeholder="Breve descripción de tu perfil, experiencia y objetivos."
-            />
-          </div>
-        </div>
+        {/* Redes / perfiles */}
+        <CollapsibleSection title="Redes y enlaces" count={basics.profiles.length}>
+          <ProfilesEditor items={basics.profiles} onChange={(next) => setBasic({ profiles: next })} />
+        </CollapsibleSection>
+
+        {/* Resumen */}
+        <CollapsibleSection title="Resumen profesional">
+          <TextArea label="Perfil" value={basics.summary} onChange={(v) => setBasic({ summary: v })} placeholder="Breve descripción de tu perfil, experiencia y objetivos." />
+        </CollapsibleSection>
+
+        <CollapsibleSection title="Experiencia" count={c.experience.length}>
+          <ExperienceEditor items={c.experience} onChange={(next) => setSection("experience", next)} />
+        </CollapsibleSection>
+
+        <CollapsibleSection title="Educación" count={c.education.length}>
+          <EducationEditor items={c.education} onChange={(next) => setSection("education", next)} />
+        </CollapsibleSection>
+
+        <CollapsibleSection title="Habilidades" count={c.skills.length}>
+          <SkillsEditor items={c.skills} onChange={(next) => setSection("skills", next)} />
+        </CollapsibleSection>
+
+        <CollapsibleSection title="Proyectos" count={c.projects.length}>
+          <ProjectsEditor items={c.projects} onChange={(next) => setSection("projects", next)} />
+        </CollapsibleSection>
+
+        <CollapsibleSection title="Idiomas" count={c.languages.length}>
+          <LanguagesEditor items={c.languages} onChange={(next) => setSection("languages", next)} />
+        </CollapsibleSection>
+
+        <CollapsibleSection title="Certificaciones" count={c.certifications.length}>
+          <CertificationsEditor items={c.certifications} onChange={(next) => setSection("certifications", next)} />
+        </CollapsibleSection>
+
+        <CollapsibleSection title="Secciones personalizadas" count={countCustom} defaultOpen={false}>
+          <CustomSectionsEditor items={c.customSections} onChange={(next) => setSection("customSections", next)} />
+        </CollapsibleSection>
 
         <div className="notice">
-          <strong>Fase 1 completada.</strong> El editor completo (experiencia,
-          educación, habilidades, idiomas…), la vista previa en vivo, las
-          plantillas y la exportación a PDF llegan en las siguientes fases. Ya
-          puedes crear, duplicar, renombrar y borrar CVs — todo se guarda en
-          este navegador.
+          <strong>Fase 2 completada.</strong> Ya puedes rellenar todas las secciones del CV, con
+          añadir, eliminar y reordenar (arrastra el icono ⠿ o usa ↑ ↓). La vista previa en vivo y
+          las plantillas llegan en la Fase 3.
         </div>
       </div>
     </>
