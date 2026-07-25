@@ -19,6 +19,7 @@ import type {
   Profile,
   ProjectItem,
   SkillGroup,
+  SkillLayout,
 } from "../types/resume";
 
 // Hook interno: enlaza una lista con su setter y expone las operaciones comunes.
@@ -176,15 +177,40 @@ export function EducationEditor({
 export function SkillsEditor({
   items,
   onChange,
+  layout,
+  onLayoutChange,
 }: {
   items: SkillGroup[];
   onChange: (next: SkillGroup[]) => void;
+  layout: SkillLayout;
+  onLayoutChange: (layout: SkillLayout) => void;
 }) {
   const list = useList(items, onChange);
   const updateSkillItems = (gi: number, next: SkillGroup["items"]) => list.update(gi, { items: next });
 
   return (
     <div>
+      <div className="skill-layout-selector">
+        <span>Presentación</span>
+        <div className="skill-layout-chips" role="group" aria-label="Presentación de habilidades">
+          {([
+            ["chips", "Burbujas"],
+            ["dots-vertical", "Puntos verticales"],
+            ["dots-horizontal", "Puntos horizontales"],
+            ["separator", "Separador |"],
+          ] as const).map(([value, label]) => (
+            <button
+              key={value}
+              className={layout === value ? "active" : ""}
+              type="button"
+              onClick={() => onLayoutChange(value)}
+              aria-pressed={layout === value}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
       <SortableList ids={list.ids} onReorder={list.move}>
         {items.map((g, i) => (
           <RepeatableItem

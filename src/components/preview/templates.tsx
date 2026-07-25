@@ -47,6 +47,13 @@ function orderedSections(resume: Resume): SectionKey[] {
   );
 }
 
+// Filtra una lista de secciones por visibilidad y contenido (columnas).
+function visibleFrom(keys: SectionKey[], resume: Resume): SectionKey[] {
+  return keys.filter(
+    (k) => !resume.theme.hiddenSections.includes(k) && hasContent(k, resume.content),
+  );
+}
+
 const SECTION_ICONS: Record<SectionKey, ReactNode> = {
   summary: <IconUser size={14} />,
   experience: <IconBriefcase size={14} />,
@@ -143,9 +150,9 @@ function ProjectsBlock({ c }: { c: ResumeContent }) {
   );
 }
 
-function SkillsBlock({ c }: { c: ResumeContent }) {
+function SkillsBlock({ c, layout }: { c: ResumeContent; layout: Resume["theme"]["skillLayout"] }) {
   return (
-    <>
+    <div className={`r-skills r-skills-${layout}`}>
       {c.skills.map((g) => (
         <div className="r-skillgroup" key={g.id}>
           {g.name && <div className="r-skillgroup-name">{g.name}</div>}
@@ -153,13 +160,13 @@ function SkillsBlock({ c }: { c: ResumeContent }) {
             {g.items.map((s) => (
               <span className="r-chip" key={s.id}>
                 {s.name}
-                {s.level ? <span className="r-chip-level"> · {s.level}</span> : null}
+                {s.level ? <span className="r-chip-level">{s.level}</span> : null}
               </span>
             ))}
           </div>
         </div>
       ))}
-    </>
+    </div>
   );
 }
 
@@ -196,7 +203,7 @@ function SummaryBlock({ c }: { c: ResumeContent }) {
   return <p className="r-summary">{c.basics.summary}</p>;
 }
 
-function SectionBody({ k, c }: { k: SectionKey; c: ResumeContent }) {
+function SectionBody({ k, c, resume }: { k: SectionKey; c: ResumeContent; resume: Resume }) {
   switch (k) {
     case "summary":
       return <SummaryBlock c={c} />;
@@ -205,7 +212,7 @@ function SectionBody({ k, c }: { k: SectionKey; c: ResumeContent }) {
     case "education":
       return <EducationBlock c={c} />;
     case "skills":
-      return <SkillsBlock c={c} />;
+      return <SkillsBlock c={c} layout={resume.theme.skillLayout} />;
     case "projects":
       return <ProjectsBlock c={c} />;
     case "languages":
@@ -259,7 +266,7 @@ export function ClassicTemplate({ resume }: { resume: Resume }) {
       {sections.map((k) => (
         <section className="r-section" key={k}>
           <h2 className="r-section-title">{SECTION_LABELS[k]}</h2>
-          <SectionBody k={k} c={c} />
+          <SectionBody k={k} c={c} resume={resume} />
         </section>
       ))}
       <CustomBlocks c={c} />
@@ -269,14 +276,11 @@ export function ClassicTemplate({ resume }: { resume: Resume }) {
 
 // ================= Plantilla Moderna (dos columnas, clara) =================
 
-const MODERN_SIDE: SectionKey[] = ["skills", "languages", "certifications"];
-
 export function ModernTemplate({ resume }: { resume: Resume }) {
   const c = resume.content;
   const b = c.basics;
-  const sections = orderedSections(resume);
-  const main = sections.filter((k) => !MODERN_SIDE.includes(k));
-  const side = sections.filter((k) => MODERN_SIDE.includes(k));
+  const side = visibleFrom(resume.theme.leftSections, resume);
+  const main = visibleFrom(resume.theme.rightSections, resume);
 
   return (
     <div className="r-modern">
@@ -298,7 +302,7 @@ export function ModernTemplate({ resume }: { resume: Resume }) {
           {side.map((k) => (
             <section className="r-section" key={k}>
               <h2 className="r-section-title">{SECTION_LABELS[k]}</h2>
-              <SectionBody k={k} c={c} />
+              <SectionBody k={k} c={c} resume={resume} />
             </section>
           ))}
         </aside>
@@ -306,7 +310,7 @@ export function ModernTemplate({ resume }: { resume: Resume }) {
           {main.map((k) => (
             <section className="r-section" key={k}>
               <h2 className="r-section-title">{SECTION_LABELS[k]}</h2>
-              <SectionBody k={k} c={c} />
+              <SectionBody k={k} c={c} resume={resume} />
             </section>
           ))}
           <CustomBlocks c={c} />
@@ -317,8 +321,6 @@ export function ModernTemplate({ resume }: { resume: Resume }) {
 }
 
 // ================= Plantilla Ejecutiva (sidebar oscuro) =================
-
-const EXEC_SIDE: SectionKey[] = ["languages", "education", "certifications"];
 
 function ContactRows({ b }: { b: Basics }) {
   const rows: { icon: ReactNode; text: string; url?: string }[] = [];
@@ -347,14 +349,14 @@ function ContactRows({ b }: { b: Basics }) {
   );
 }
 
-function PillSection({ k, c }: { k: SectionKey; c: ResumeContent }) {
+function PillSection({ k, c, resume }: { k: SectionKey; c: ResumeContent; resume: Resume }) {
   return (
     <section className="r-section">
       <h2 className="r-pill-title">
         {SECTION_ICONS[k]}
         {SECTION_LABELS[k]}
       </h2>
-      <SectionBody k={k} c={c} />
+      <SectionBody k={k} c={c} resume={resume} />
     </section>
   );
 }
@@ -362,9 +364,8 @@ function PillSection({ k, c }: { k: SectionKey; c: ResumeContent }) {
 export function ExecutiveTemplate({ resume }: { resume: Resume }) {
   const c = resume.content;
   const b = c.basics;
-  const sections = orderedSections(resume);
-  const main = sections.filter((k) => !EXEC_SIDE.includes(k));
-  const side = sections.filter((k) => EXEC_SIDE.includes(k));
+  const side = visibleFrom(resume.theme.leftSections, resume);
+  const main = visibleFrom(resume.theme.rightSections, resume);
 
   return (
     <div className="r-exec">
@@ -375,26 +376,15 @@ export function ExecutiveTemplate({ resume }: { resume: Resume }) {
         </div>
         <ContactRows b={b} />
         {side.map((k) => (
-          <PillSection k={k} c={c} key={k} />
+          <PillSection k={k} c={c} resume={resume} key={k} />
         ))}
       </aside>
       <main className="r-exec-main">
         {main.map((k) => (
-          <PillSection k={k} c={c} key={k} />
+          <PillSection k={k} c={c} resume={resume} key={k} />
         ))}
         <CustomBlocks c={c} pill />
       </main>
     </div>
   );
 }
-
-// ================= Registro de plantillas =================
-
-export type TemplateId = "classic" | "compact" | "modern" | "executive";
-
-export const TEMPLATES: { id: TemplateId; name: string }[] = [
-  { id: "classic", name: "Clásica" },
-  { id: "compact", name: "Compacta" },
-  { id: "modern", name: "Moderna" },
-  { id: "executive", name: "Ejecutiva" },
-];

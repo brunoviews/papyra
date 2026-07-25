@@ -1,12 +1,11 @@
 import { moveItem } from "../lib/arrays";
 import { downloadResumeJSON } from "../lib/exportImport";
+import { RESUME_PALETTES } from "../lib/resumePalettes";
 import { useResumeStore } from "../store/useResumeStore";
 import type { Resume, SectionKey } from "../types/resume";
-import { SectionManagerRows } from "./SectionManager";
+import { ColumnSectionManager, SectionManagerRows } from "./SectionManager";
 import { CollapsibleSection } from "./fields";
 import { IconFile } from "./icons";
-
-const ACCENTS = ["#0f766e", "#2563eb", "#4f46e5", "#7c3aed", "#db2777", "#e11d48", "#b45309", "#334155"];
 
 const FONTS = [
   { label: "Sans", value: "Inter, system-ui, sans-serif" },
@@ -28,7 +27,6 @@ export default function DesignControls({ resume }: { resume: Resume }) {
   const setFont = (fontFamily: string) => updateTheme(resume.id, (th) => ({ ...th, fontFamily }));
   const setDensity = (gap: number, line: number) =>
     updateTheme(resume.id, (th) => ({ ...th, sectionSpacing: gap, lineHeight: line }));
-
   const activeDensity = DENSITIES.findIndex((d) => Math.abs(d.gap - t.sectionSpacing) < 0.01);
 
   // --- Gestión de secciones (orden + visibilidad) ---
@@ -43,27 +41,31 @@ export default function DesignControls({ resume }: { resume: Resume }) {
         : [...th.hiddenSections, key],
     }));
 
+  const setColumns = (leftSections: SectionKey[], rightSections: SectionKey[]) =>
+    updateTheme(resume.id, (th) => ({ ...th, leftSections, rightSections }));
+
+  const twoColumns = t.template === "modern" || t.template === "executive";
+
   return (
     <CollapsibleSection title="Diseño del CV">
-      {/* Color de acento */}
+      {/* Paleta completa del CV */}
       <div className="field">
-        <label>Color de acento</label>
+        <label>Paleta de color</label>
         <div className="swatch-row">
-          {ACCENTS.map((c) => (
+          {RESUME_PALETTES.map((palette) => (
             <button
-              key={c}
-              className={`swatch ${t.accentColor.toLowerCase() === c ? "active" : ""}`}
-              style={{ background: c }}
-              onClick={() => setAccent(c)}
-              title={c}
+              key={palette.accent}
+              className={`swatch ${t.accentColor.toLowerCase() === palette.accent ? "active" : ""}`}
+              style={{
+                background: `linear-gradient(135deg, ${palette.accentSoft} 0 34%, ${palette.accent} 34% 67%, ${palette.sidebar} 67%)`,
+                color: palette.accent,
+              }}
+              onClick={() => setAccent(palette.accent)}
+              title={palette.name}
               type="button"
-              aria-label={`Color ${c}`}
+              aria-label={`Paleta ${palette.name}`}
             />
           ))}
-          <label className="swatch custom" title="Color personalizado">
-            <input type="color" value={t.accentColor} onChange={(e) => setAccent(e.target.value)} />
-            +
-          </label>
         </div>
       </div>
 
@@ -102,15 +104,32 @@ export default function DesignControls({ resume }: { resume: Resume }) {
         </div>
       </div>
 
-      {/* Secciones: orden y visibilidad */}
+      {/* Secciones: orden, columnas y visibilidad */}
       <div className="field" style={{ marginBottom: 8 }}>
-        <label>Secciones (arrastra para ordenar · marca para mostrar)</label>
-        <SectionManagerRows
-          order={t.sectionOrder}
-          hidden={t.hiddenSections}
-          onReorder={reorderSections}
-          onToggle={toggleHidden}
-        />
+        {twoColumns ? (
+          <>
+            <label>Secciones (arrastra entre columnas · marca para mostrar)</label>
+            <ColumnSectionManager
+              left={t.leftSections}
+              right={t.rightSections}
+              hidden={t.hiddenSections}
+              leftTitle="Columna izquierda"
+              rightTitle="Columna derecha"
+              onChange={setColumns}
+              onToggle={toggleHidden}
+            />
+          </>
+        ) : (
+          <>
+            <label>Secciones (arrastra para ordenar · marca para mostrar)</label>
+            <SectionManagerRows
+              order={t.sectionOrder}
+              hidden={t.hiddenSections}
+              onReorder={reorderSections}
+              onToggle={toggleHidden}
+            />
+          </>
+        )}
       </div>
 
       {/* Exportar */}

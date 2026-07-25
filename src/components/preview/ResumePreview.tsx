@@ -1,16 +1,21 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { getResumePalette } from "../../lib/resumePalettes";
 import type { Resume } from "../../types/resume";
 import { ClassicTemplate, ExecutiveTemplate, ModernTemplate } from "./templates";
 import "./preview.css";
 
-// Ancho de la "hoja" en px (proporción A4). Se escala para caber en el panel.
-const PAGE_WIDTH = 820;
+// Dimensiones de una hoja A4 en px a 96dpi (210 × 297 mm). La preview usa
+// exactamente el ancho de impresión para que los saltos de página coincidan.
+const A4_WIDTH = 794;
+const A4_HEIGHT = 1122;
 
 export default function ResumePreview({ resume }: { resume: Resume }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [scaledHeight, setScaledHeight] = useState(0);
+  const [pageHeight, setPageHeight] = useState(0);
+  const palette = getResumePalette(resume.theme.accentColor);
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -18,8 +23,9 @@ export default function ResumePreview({ resume }: { resume: Resume }) {
     if (!wrap || !page) return;
     const update = () => {
       const w = wrap.clientWidth;
-      const s = Math.min(1, w / PAGE_WIDTH);
+      const s = Math.min(1, w / A4_WIDTH);
       setScale(s);
+      setPageHeight(page.offsetHeight);
       setScaledHeight(page.offsetHeight * s);
     };
     const ro = new ResizeObserver(update);
@@ -32,14 +38,25 @@ export default function ResumePreview({ resume }: { resume: Resume }) {
   }, []);
 
   const pageStyle = {
-    "--r-accent": resume.theme.accentColor,
+    "--r-accent": palette.accent,
+    "--r-accent-ink": palette.accentInk,
+    "--r-accent-soft": palette.accentSoft,
+    "--r-accent-border": palette.accentBorder,
+    "--r-sidebar": palette.sidebar,
+    "--r-sidebar-text": palette.sidebarText,
+    "--r-sidebar-muted": palette.sidebarMuted,
+    "--r-sidebar-accent": palette.sidebarAccent,
     "--r-font": resume.theme.fontFamily,
     "--r-line-height": resume.theme.lineHeight,
     "--r-gap": resume.theme.sectionSpacing,
-    width: PAGE_WIDTH,
+    width: A4_WIDTH,
     transform: `scale(${scale})`,
     transformOrigin: "top left",
   } as CSSProperties;
+
+  // Posiciones (en px de la hoja) donde empieza cada página A4 nueva.
+  const breaks: number[] = [];
+  for (let y = A4_HEIGHT; y < pageHeight - 4; y += A4_HEIGHT) breaks.push(y);
 
   return (
     <div className="resume-scale-wrap" ref={wrapRef} style={{ height: scaledHeight || undefined }}>
@@ -51,6 +68,11 @@ export default function ResumePreview({ resume }: { resume: Resume }) {
         ) : (
           <ClassicTemplate resume={resume} />
         )}
+        {breaks.map((top, i) => (
+          <div className="page-break-line" style={{ top }} key={top}>
+            <span>Página {i + 2}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

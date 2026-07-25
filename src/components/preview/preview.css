@@ -1,7 +1,7 @@
 /* ============================================================
    Vista previa del CV — la "hoja".
    Siempre en claro (pensada para imprimir), ajena al tema de la app.
-   El acento llega por --r-accent (estilo inline del tema del CV).
+   La paleta llega como variables inline desde el tema del CV.
    ============================================================ */
 
 .resume-scale-wrap {
@@ -23,14 +23,38 @@
   box-shadow: 0 6px 28px rgba(20, 20, 30, 0.16);
   border-radius: 4px;
   overflow: hidden;
+  position: relative;
   /* Fuerza la impresión de colores de fondo (sidebars, píldoras, chips). */
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
-  /* Altura mínima de una página A4 (a 820px de ancho) para que la hoja
-     siempre se vea como una página completa aunque el contenido sea corto. */
-  min-height: 1160px;
+  /* Altura mínima de una página A4 (794px de ancho → 1122px de alto) para que
+     la hoja se vea como una página completa aunque el contenido sea corto. */
+  min-height: 1122px;
   display: flex;
   flex-direction: column;
+}
+
+/* Marca visual del salto de página A4 (coincide con lo que se imprime). */
+.page-break-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed #e11d48;
+  pointer-events: none;
+  z-index: 20;
+}
+.page-break-line span {
+  position: absolute;
+  right: 10px;
+  top: -11px;
+  background: #e11d48;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
 }
 /* El componente raíz de cada plantilla rellena la altura de la página,
    de modo que las barras laterales de color llegan hasta el borde inferior. */
@@ -54,7 +78,7 @@
   line-height: 1.1;
 }
 .resume-page .r-headline {
-  color: var(--r-accent);
+  color: var(--r-accent-ink);
   font-weight: 500;
   font-size: 15px;
   margin-top: 3px;
@@ -72,7 +96,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--r-accent);
+  color: var(--r-accent-ink);
   margin: 0 0 10px;
 }
 .resume-page .r-entry {
@@ -128,7 +152,7 @@
   display: inline-flex;
   vertical-align: middle;
   margin-left: 5px;
-  color: var(--r-accent);
+  color: var(--r-accent-ink);
 }
 
 /* Chips de habilidades */
@@ -147,9 +171,9 @@
   gap: 5px;
 }
 .resume-page .r-chip {
-  background: color-mix(in srgb, var(--r-accent) 12%, #ffffff);
-  color: color-mix(in srgb, var(--r-accent) 78%, #000000);
-  border: 1px solid color-mix(in srgb, var(--r-accent) 22%, #ffffff);
+  background: var(--r-accent-soft);
+  color: var(--r-accent-ink);
+  border: 1px solid var(--r-accent-border);
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 11.5px;
@@ -158,6 +182,65 @@
 .resume-page .r-chip-level {
   opacity: 0.7;
   font-weight: 400;
+  margin-left: 4px;
+}
+.resume-page .r-chip-level::before {
+  content: "· ";
+}
+
+/* Variantes de habilidades: reutilizan el mismo HTML para ser compatibles
+   con todas las plantillas y con la impresión. */
+.resume-page .r-skills-dots-vertical .r-skilllist {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+}
+.resume-page .r-skills-dots-horizontal .r-skilllist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 3px;
+}
+.resume-page .r-skills-dots-vertical .r-chip,
+.resume-page .r-skills-dots-horizontal .r-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 11.8px;
+}
+.resume-page .r-skills-dots-vertical .r-chip::before,
+.resume-page .r-skills-dots-horizontal .r-chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--r-accent);
+  transform: translateY(-1px);
+}
+.resume-page .r-skills-separator .r-skilllist {
+  display: block;
+}
+.resume-page .r-skills-separator .r-chip {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 11.8px;
+}
+.resume-page .r-skills-separator .r-chip:not(:last-child)::after {
+  content: " | ";
+  color: var(--r-accent);
+  font-weight: 600;
+  margin: 0 5px;
 }
 
 /* Chips de perfil / redes (con icono y etiqueta, nunca la URL cruda) */
@@ -176,9 +259,9 @@
   font-size: 11.5px;
   font-weight: 500;
   text-decoration: none;
-  background: color-mix(in srgb, var(--r-accent) 11%, #ffffff);
-  color: color-mix(in srgb, var(--r-accent) 80%, #000000);
-  border: 1px solid color-mix(in srgb, var(--r-accent) 22%, #ffffff);
+  background: var(--r-accent-soft);
+  color: var(--r-accent-ink);
+  border: 1px solid var(--r-accent-border);
 }
 
 .resume-page .r-inline-list {
@@ -250,6 +333,133 @@
   margin-top: 4px;
 }
 
+/* ---------------- Nórdica (técnica, aireada y directa) ---------------- */
+
+.resume-page[data-template="nordic"] {
+  padding: 48px 56px 54px;
+}
+.resume-page[data-template="nordic"] .r-header {
+  padding: 4px 0 5px 22px;
+  border-left: 6px solid var(--r-accent);
+  text-align: left;
+}
+.resume-page[data-template="nordic"] .r-name {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.resume-page[data-template="nordic"] .r-headline {
+  margin-top: 5px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.resume-page[data-template="nordic"] .r-contact {
+  margin-top: 12px;
+}
+.resume-page[data-template="nordic"] .r-section {
+  margin-top: calc(24px * var(--r-gap, 1));
+}
+.resume-page[data-template="nordic"] .r-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+  color: var(--r-ink);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+.resume-page[data-template="nordic"] .r-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--r-accent-border);
+}
+.resume-page[data-template="nordic"] .r-entry-title {
+  font-weight: 650;
+}
+
+/* ---------------- Legal (corporativa, formal y jerárquica) ---------------- */
+
+.resume-page[data-template="legal"] {
+  padding: 52px 62px 58px;
+}
+.resume-page[data-template="legal"] .r-header {
+  padding: 0 16px 20px;
+  border-top: 3px double var(--r-accent-ink);
+  border-bottom: 3px double var(--r-accent-ink);
+  text-align: center;
+}
+.resume-page[data-template="legal"] .r-name {
+  margin-top: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.resume-page[data-template="legal"] .r-headline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+.resume-page[data-template="legal"] .r-header .r-chips {
+  justify-content: center;
+}
+.resume-page[data-template="legal"] .r-section-title {
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--r-accent-ink);
+  color: var(--r-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.resume-page[data-template="legal"] .r-entry-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+/* ---------------- Studio (editorial, creativa y estructurada) ---------------- */
+
+.resume-page[data-template="studio"] {
+  padding: 0 0 52px;
+}
+.resume-page[data-template="studio"] .r-header {
+  padding: 42px 50px 34px;
+  background: var(--r-accent-soft);
+  border-bottom: 4px solid var(--r-accent);
+  text-align: left;
+}
+.resume-page[data-template="studio"] .r-name {
+  max-width: 620px;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.resume-page[data-template="studio"] .r-headline {
+  font-size: 16px;
+}
+.resume-page[data-template="studio"] .r-section {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  column-gap: 24px;
+  margin: calc(24px * var(--r-gap, 1)) 50px 0;
+}
+.resume-page[data-template="studio"] .r-section-title {
+  grid-column: 1;
+  align-self: start;
+  padding-top: 2px;
+  border-top: 3px solid var(--r-accent);
+  color: var(--r-ink);
+  line-height: 1.35;
+}
+.resume-page[data-template="studio"] .r-section > :not(.r-section-title) {
+  grid-column: 2;
+}
+.resume-page[data-template="studio"] .r-entry-title {
+  font-size: 14.5px;
+}
+
 /* ---------------- Moderna (dos columnas, clara) ---------------- */
 
 .resume-page[data-template="modern"] {
@@ -268,7 +478,7 @@
   align-items: stretch;
 }
 .resume-page[data-template="modern"] .r-modern-side {
-  background: color-mix(in srgb, var(--r-accent) 6%, #ffffff);
+  background: var(--r-accent-soft);
   padding: 26px 26px 40px;
   border-right: 1px solid var(--r-line);
 }
@@ -299,7 +509,6 @@
 /* ---------------- Ejecutiva (sidebar oscuro) ---------------- */
 
 .resume-page[data-template="executive"] {
-  --r-dark: color-mix(in srgb, var(--r-accent) 26%, #111820);
   padding: 0;
 }
 .resume-page[data-template="executive"] .r-exec {
@@ -310,8 +519,8 @@
 
 /* --- Barra lateral oscura --- */
 .resume-page[data-template="executive"] .r-exec-side {
-  background: var(--r-dark);
-  color: #eef2f6;
+  background: var(--r-sidebar);
+  color: var(--r-sidebar-text);
   padding: 34px 26px 40px;
 }
 .resume-page[data-template="executive"] .r-exec-namebox {
@@ -319,11 +528,11 @@
 }
 .resume-page[data-template="executive"] .r-exec-side .r-name {
   font-family: "Fraunces", Georgia, serif;
-  color: color-mix(in srgb, var(--r-accent) 60%, #ffffff);
+  color: var(--r-sidebar-accent);
   font-size: 27px;
 }
 .resume-page[data-template="executive"] .r-exec-side .r-headline {
-  color: #d3dae2;
+  color: var(--r-sidebar-muted);
   font-size: 14px;
 }
 .resume-page[data-template="executive"] .r-exec-contact {
@@ -336,14 +545,14 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #d3dae2;
+  color: var(--r-sidebar-muted);
   font-size: 12px;
   text-decoration: none;
   word-break: break-word;
 }
 .resume-page[data-template="executive"] .r-exec-ci {
   display: inline-flex;
-  color: color-mix(in srgb, var(--r-accent) 55%, #ffffff);
+  color: var(--r-sidebar-accent);
   flex-shrink: 0;
 }
 
@@ -366,31 +575,50 @@
 }
 .resume-page[data-template="executive"] .r-exec-side .r-pill-title {
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--r-sidebar-text);
 }
 .resume-page[data-template="executive"] .r-exec-side .r-pill-title svg {
-  color: color-mix(in srgb, var(--r-accent) 55%, #ffffff);
+  color: var(--r-sidebar-accent);
 }
 
 /* Contenido dentro de la barra lateral (texto claro) */
 .resume-page[data-template="executive"] .r-exec-side .r-entry-title {
-  color: #ffffff;
+  color: var(--r-sidebar-text);
   font-size: 13px;
 }
 .resume-page[data-template="executive"] .r-exec-side .r-entry-sub {
-  color: #b9c2cc;
+  color: var(--r-sidebar-muted);
 }
 .resume-page[data-template="executive"] .r-exec-side .r-entry-date {
-  color: #97a2ad;
+  color: var(--r-sidebar-muted);
 }
 .resume-page[data-template="executive"] .r-exec-side .r-inline-item {
-  color: #eef2f6;
+  color: var(--r-sidebar-text);
 }
 .resume-page[data-template="executive"] .r-exec-side .r-inline-meta {
-  color: #97a2ad;
+  color: var(--r-sidebar-muted);
 }
 .resume-page[data-template="executive"] .r-exec-side .r-entry-text {
-  color: #c6ced7;
+  color: var(--r-sidebar-muted);
+}
+.resume-page[data-template="executive"] .r-exec-side .r-summary,
+.resume-page[data-template="executive"] .r-exec-side .r-bullets li {
+  color: var(--r-sidebar-muted);
+}
+.resume-page[data-template="executive"] .r-exec-side .r-skillgroup-name {
+  color: var(--r-sidebar-text);
+}
+.resume-page[data-template="executive"] .r-exec-side .r-skills-chips .r-chip {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--r-sidebar-text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.resume-page[data-template="executive"] .r-exec-side .r-skills-dots-vertical .r-chip::before,
+.resume-page[data-template="executive"] .r-exec-side .r-skills-dots-horizontal .r-chip::before {
+  background: var(--r-sidebar-accent);
+}
+.resume-page[data-template="executive"] .r-exec-side .r-skills-separator .r-chip:not(:last-child)::after {
+  color: var(--r-sidebar-accent);
 }
 .resume-page[data-template="executive"] .r-exec-side .r-entry-head {
   flex-direction: column;
@@ -403,8 +631,8 @@
   min-width: 0;
 }
 .resume-page[data-template="executive"] .r-exec-main .r-pill-title {
-  background: #eef1f4;
-  color: #29303a;
+  background: var(--r-accent-soft);
+  color: var(--r-accent-ink);
 }
 .resume-page[data-template="executive"] .r-exec-main .r-entry-head {
   flex-direction: column;
@@ -427,9 +655,13 @@
     overflow: visible;
     height: auto !important;
   }
+  .page-break-line {
+    display: none !important;
+  }
   .resume-page {
     box-shadow: none;
     border-radius: 0;
+    overflow: visible !important;
     transform: none !important;
     width: 100% !important;
     min-height: 296mm !important;

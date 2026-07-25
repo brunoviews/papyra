@@ -102,6 +102,8 @@ export type SectionKey =
   | "languages"
   | "certifications";
 
+export type SkillLayout = "chips" | "dots-vertical" | "dots-horizontal" | "separator";
+
 export interface ResumeContent {
   basics: Basics;
   experience: ExperienceItem[];
@@ -122,9 +124,14 @@ export interface ResumeTheme {
   lineHeight: number;
   sectionSpacing: number;
   pageMargin: number; // en mm
-  // Orden y visibilidad de las secciones fijas.
+  // Orden y visibilidad de las secciones fijas (plantillas de una columna).
   sectionOrder: SectionKey[];
   hiddenSections: SectionKey[];
+  // Reparto de secciones en columnas (plantillas a dos columnas).
+  leftSections: SectionKey[];
+  rightSections: SectionKey[];
+  // Presentación de las habilidades en la vista previa.
+  skillLayout: SkillLayout;
 }
 
 export interface Resume {

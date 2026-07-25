@@ -225,6 +225,12 @@ export const IconLanguage = ({ size, className }: IconProps) => (
   </svg>
 );
 
+export const IconSwitch = ({ size, className }: IconProps) => (
+  <svg {...base(size, className)}>
+    <path d="M4 8h13M13 4l4 4l-4 4M20 16H7M11 12l-4 4l4 4" />
+  </svg>
+);
+
 export const IconStar = ({ size, className }: IconProps) => (
   <svg {...base(size, className)}>
     <path d="M12 3l2.6 5.6l6 .8l-4.4 4.1l1.1 6L12 16.9L6.7 19.6l1.1-6L3.4 9.4l6-.8L12 3z" />

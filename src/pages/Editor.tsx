@@ -15,8 +15,8 @@ import {
   SkillsEditor,
 } from "../components/sections";
 import ResumePreview from "../components/preview/ResumePreview";
-import { TEMPLATES } from "../components/preview/templates";
 import DesignControls from "../components/DesignControls";
+import TemplatePicker from "../components/TemplatePicker";
 
 export default function Editor() {
   const { id } = useParams();
@@ -76,19 +76,10 @@ export default function Editor() {
         </span>
         <div className="editor-spacer" />
 
-        <label className="template-select">
-          <span>Plantilla</span>
-          <select
-            value={resume.theme.template}
-            onChange={(e) => updateTheme(resume.id, (t) => ({ ...t, template: e.target.value }))}
-          >
-            {TEMPLATES.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <TemplatePicker
+          value={resume.theme.template}
+          onChange={(template) => updateTheme(resume.id, (theme) => ({ ...theme, template }))}
+        />
 
         <button
           className="btn btn-sm btn-primary pdf-btn"
@@ -151,7 +142,14 @@ export default function Editor() {
             </CollapsibleSection>
 
             <CollapsibleSection title="Habilidades" count={c.skills.length}>
-              <SkillsEditor items={c.skills} onChange={(next) => setSection("skills", next)} />
+              <SkillsEditor
+                items={c.skills}
+                onChange={(next) => setSection("skills", next)}
+                layout={resume.theme.skillLayout}
+                onLayoutChange={(skillLayout) =>
+                  updateTheme(resume.id, (theme) => ({ ...theme, skillLayout }))
+                }
+              />
             </CollapsibleSection>
 
             <CollapsibleSection title="Proyectos" count={c.projects.length}>
