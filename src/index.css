@@ -1129,6 +1129,33 @@ h4 {
 }
 
 /* ============================================================
+   Impresión: solo la hoja del CV, sin la interfaz
+   ============================================================ */
+@media print {
+  body::before {
+    display: none !important;
+  }
+  .app-header,
+  .editor-topbar,
+  .editor-form,
+  .mobile-view-toggle {
+    display: none !important;
+  }
+  .editor-layout {
+    display: block !important;
+  }
+  .editor-preview {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #fff !important;
+    display: block !important;
+  }
+}
+
+/* ============================================================
    Responsive
    ============================================================ */
 

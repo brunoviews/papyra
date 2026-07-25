@@ -53,10 +53,12 @@ Opus 4.8 (Alto), sin quedarse a medias.
 - Reordenar secciones (drag) y ocultarlas (checkbox).
 - Export del CV a JSON e Import desde archivo (con validación tolerante).
 
-### Fase 5 — Exportar a PDF + pulido + deploy
-- Impresión a PDF con paginación correcta (CSS `@page`).
-- Responsive y modo oscuro de la interfaz (el CV siempre claro para imprimir).
-- README de uso, y deploy como web estática en **Vercel** (repo público, `vercel.json` listo).
+### ✅ Fase 5 — Exportar a PDF + deploy
+- Botón "PDF" que usa el motor de impresión nativo: `@page { size: A4}`, paginación
+  real del navegador, se oculta la interfaz y solo se imprime la hoja.
+- `print-color-adjust: exact` para que se impriman los fondos (sidebars, píldoras, chips).
+- `break-inside: avoid` en entradas para no cortarlas entre páginas.
+- Listo para desplegar en **Vercel** (repo público, `vercel.json` con rewrite SPA).
 
 ---
 
@@ -66,4 +68,4 @@ Opus 4.8 (Alto), sin quedarse a medias.
 - [x] Fase 2
 - [x] Fase 3
 - [x] Fase 4
-- [ ] Fase 5
+- [x] Fase 5

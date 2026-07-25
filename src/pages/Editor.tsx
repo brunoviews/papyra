@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useResumeStore } from "../store/useResumeStore";
 import type { Basics, ResumeContent } from "../types/resume";
 import { CollapsibleSection, TextArea, TextField, FieldRow } from "../components/fields";
-import { IconArrowLeft, IconCheck } from "../components/icons";
+import { IconArrowLeft, IconCheck, IconFile } from "../components/icons";
 import {
   CertificationsEditor,
   CustomSectionsEditor,
@@ -89,6 +89,14 @@ export default function Editor() {
             ))}
           </select>
         </label>
+
+        <button
+          className="btn btn-sm btn-primary pdf-btn"
+          onClick={() => window.print()}
+          title="Descargar como PDF (imprimir)"
+        >
+          <IconFile size={15} /> PDF
+        </button>
 
         <div className="mobile-view-toggle">
           <button

@@ -23,6 +23,9 @@
   box-shadow: 0 6px 28px rgba(20, 20, 30, 0.16);
   border-radius: 4px;
   overflow: hidden;
+  /* Fuerza la impresión de colores de fondo (sidebars, píldoras, chips). */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
   /* Altura mínima de una página A4 (a 820px de ancho) para que la hoja
      siempre se vea como una página completa aunque el contenido sea corto. */
   min-height: 1160px;
@@ -414,15 +417,30 @@
   margin-top: 0;
 }
 
-/* Impresión: se afina en la Fase 5, pero dejamos la base lista. */
+/* Impresión / exportación a PDF: paginación A4 nativa del navegador. */
+@page {
+  size: A4;
+  margin: 0;
+}
 @media print {
   .resume-scale-wrap {
     overflow: visible;
+    height: auto !important;
   }
   .resume-page {
     box-shadow: none;
     border-radius: 0;
     transform: none !important;
     width: 100% !important;
+    min-height: 296mm !important;
+  }
+  /* Evita cortar entradas y títulos entre páginas. */
+  .resume-page .r-entry,
+  .resume-page .r-skillgroup {
+    break-inside: avoid;
+  }
+  .resume-page .r-section-title,
+  .resume-page .r-pill-title {
+    break-after: avoid;
   }
 }

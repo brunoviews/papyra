@@ -6,8 +6,8 @@ Una alternativa a FlowCV que funciona 100% en tu navegador: tus datos nunca sale
 - 📄 CVs ilimitados
 - 🎨 Varias plantillas (Clásica, Compacta, Moderna, Ejecutiva) y personalización, sin paywall
 - 🔒 Sin cuentas, sin servidores, sin seguimiento — todo en `localStorage`
-- 🖨️ Exportación a PDF gratis e ilimitada, sin marca de agua *(en camino)*
-- 💾 Export / Import en JSON (portable, sin lock-in) *(en camino)*
+- 🖨️ Exportación a PDF gratis e ilimitada, sin marca de agua (botón **PDF** → imprimir en A4)
+- 💾 Export / Import en JSON (portable, sin lock-in)
 
 ## Desarrollo
 
