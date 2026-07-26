@@ -64,7 +64,7 @@ export default function App() {
               rel="noreferrer"
               title="Dale una estrella en GitHub"
             >
-              <IconStar size={15} /> Estrella
+              <IconStar size={15} /> <span className="star-label">Estrella</span>
               {stars !== null && <span className="star-count">{stars.toLocaleString("es-ES")}</span>}
             </a>
             <ThemeToggle />

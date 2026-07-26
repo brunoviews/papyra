@@ -63,7 +63,7 @@ export default function Editor() {
     <>
       <div className="editor-topbar">
         <button className="btn btn-sm btn-ghost" onClick={() => navigate("/")}>
-          <IconArrowLeft size={15} /> Mis CVs
+          <IconArrowLeft size={15} /> <span className="editor-back-label">Mis CVs</span>
         </button>
         <input
           className="editor-name-input"
@@ -85,8 +85,9 @@ export default function Editor() {
           className="btn btn-sm btn-primary pdf-btn"
           onClick={() => window.print()}
           title="Descargar como PDF (imprimir)"
+          aria-label="Descargar como PDF"
         >
-          <IconFile size={15} /> PDF
+          <IconFile size={15} /> <span className="pdf-btn-label">PDF</span>
         </button>
 
         <div className="mobile-view-toggle">
